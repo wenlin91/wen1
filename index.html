@@ -156,13 +156,17 @@ nav.top-nav{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;ga
     transform:translateX(var(--menu-shift,0ch));
   }
   .nav-item[href="blog.html"]{position:fixed}
-  .nav-item[href="pages/Join-Login.html"]{--menu-shift:-1ch}
+  .nav-item[href="pages/Join-Login.html"]{--menu-shift:-4ch}
   .nav-item[href="prompt.html"]{--menu-shift:5ch}
-  .nav-item[href="gv1.html"]{--menu-shift:-2ch}
+  .nav-item[href="gv1.html"]{--menu-shift:-3ch}
   .nav-item[href="life.html"]{--menu-shift:1ch}
   .sidebar{left:4ch}
   .banner{transform:translateY(0)}
   .slogan{transform:none;position:relative;top:-3.2em;left:2ch}
+}
+.nav-textbook{display:none}
+@media(max-width:768px) and (orientation:portrait){
+    nav.top-nav .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
 }
 </style>
 </head>
@@ -175,8 +179,9 @@ nav.top-nav{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;ga
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="blog.html" class="nav-item">Blog</a>
       <a href="prompt.html" class="nav-item">Prompt</a>
+      <a href="pages/05.html" class="nav-item nav-textbook">Textbook Updates</a>
       <a href="life.html" class="nav-item">Life</a>
-      <a href="gv1.html" class="nav-item">Community</a>
+      <a href="gv1.html" class="nav-item">Cmty</a>
       <a href="pages/Join-Login.html" class="nav-item" data-at-text="Join&amp;Login" aria-label="Join &amp; Login"></a>
     </nav>
   </div>
