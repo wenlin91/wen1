@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+
+
+   <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate skiptranslate">
 <head>
 <meta charset="UTF-8" />
@@ -7,7 +9,7 @@
 <meta name="format-detection" content="telephone=no, email=no, address=no">
 <meta name="google" content="notranslate">
 <meta http-equiv="Content-Language" content="en">
-<title>AI Prompt Practice — Sunlit Tree</title>
+<title>AI Blog Practice — Sunlit Tree</title>
 <style>
 html { scroll-behavior: smooth; }
 body font,
@@ -53,7 +55,7 @@ height: 52px; text-align: center; transform: translateY(2em);
 }
 .slogan {
 font-size: clamp(1.3rem, 1.8vw, 1.9rem); color: #d91d1d;
-font-weight: 800; letter-spacing: 0.04em; transform: translateX(-8ch);
+font-weight: 800; letter-spacing: 0.04em; transform: translateX(-3ch);
 }
 .portrait-break { display: none; }
 .content-wrap { padding: 18px 0; }
@@ -107,16 +109,16 @@ border: 1px solid rgba(62, 114, 80, 0.15); color: #1e3d30;
 }
 .note { text-align: center; font-size: 0.88rem; color: #3f514a; margin: 0; }
 .back-btn {
-position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+position: fixed; left: 20px; bottom: 20px; z-index: 1000;
 padding: 11px 16px; border-radius: 999px;
 background: #0b8457; color: #fff; font-weight: 700;
 text-decoration: none; box-shadow: 0 6px 18px #18332a30;
 }
 @media (max-width: 1024px) {
-.top-nav { width: 85%; transform: translateX(-4ch); gap: calc(clamp(8px, 2vw, 24px) + 1ch); }
+.top-nav { width: 85%; transform: translateX(-2ch); gap: calc(clamp(8px, 2vw, 24px) + 1ch); }
 .top-nav a { font-size: clamp(0.875rem, 1.5vw, 1.05rem); }
-.top-nav a:last-child { transform: translateX(2ch); }
-.slogan { transform: translateX(3ch); font-size: clamp(1.1rem, 3vw, 1.7rem); }
+.top-nav a:last-child { transform: none; }
+.slogan { transform: translateX(5ch); font-size: clamp(1.1rem, 3vw, 1.7rem); }
 .prompt-box { width: min(calc(100% - 4ch), 980px); }
 }
 @media (max-width: 768px) {
@@ -145,26 +147,22 @@ gap: 6px calc(clamp(12px, 4vw, 24px) + 1ch); transform: translate(3ch, -2em);
     order: 1;
     flex: 0 0 100%;
     width: 100%;
-    justify-content: space-between;
     flex-flow: row nowrap;
+    justify-content: center;
     gap: 3ch;
     transform: translateY(-1em);
   }
   .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
+    flex: 0 0 auto; min-width: 0; text-align: center;
+    font: 400 clamp(10px, 3.2vw, 16px) 'Segoe UI', Arial, sans-serif;
     letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
+    transform: none;
   }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-1ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -2ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
+  .top-nav a[href="blog.html"] { position: static; }
   .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
+  .prompt-box { margin-top: -3em; }
   .banner-row { transform: translateY(0); }
-  .slogan { position: relative; top: -2.2em; text-align: center; }
+  .slogan { position: relative; top: -2.2em; text-align: center; transform: none; }
   .portrait-break { display: block; }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -234,784 +232,94 @@ html {
   border-radius: 6px;
   transition: background 0.2s ease;
 }
-.textbook-updates a:hover {
-  background: rgba(47, 138, 91, 0.1);
-}
-.prompt-input {
-  min-height: clamp(180px, 40vh, 303px);
-}
-.back-btn {
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  padding: max(10px, 10px) max(14px, 14px);
-}
-@media (max-width: 1200px) {
-  :root { --wrap: 960px; }
-}
-@media (max-width: 992px)  {
-  :root { --wrap: 760px; }
-  .action-icons { left: 0; }
-}
-@media (max-width: 768px) {
-  :root { --wrap: 100%; --gutter: 18px; }
-  .row { flex-direction: column; }
-  .col { width: 100%; }
-  .hide-sm { display: none !important; }
-  .show-sm { display: block !important; }
-  .action-bar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 0 80px;
-  }
-  .action-icons {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .textbook-updates {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .prompt-box {
-    position: relative;
-    bottom: auto;
-    margin: 2em auto 20px;
-    border-radius: 16px;
-  }
-  .prompt-input {
-    padding: 14px 68px 14px 16px;
-    text-indent: 2ch;
-  }
-  .submit-btn {
-    width: 44px;
-    height: 44px;
-    right: 12px;
-    bottom: 12px;
-  }
-}
-@media (max-width: 768px) and (orientation: portrait) {
-  .top-nav {
-    display: flex;
-    order: 1;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: space-between;
-    flex-flow: row nowrap;
-    gap: 3ch;
-    transform: translateY(-1em);
-  }
-  .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
-    letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
-  }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-4ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -3ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
-  .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
-  .banner-row { transform: translateY(0); }
-  .slogan { position: relative; top: -2.2em; text-align: center; }
-  .portrait-break { display: block; }
-}
-.nav-textbook{display:none}
-@media (max-width:768px) and (orientation:portrait){
-  .top-nav .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
-}
-*, *::before, *::after { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%;   
-  text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent; 
-}
-:root {
-  --wrap:   1200px;                          
-  --gutter: clamp(16px, 4vw, 32px);          
-  --radius: 8px;
-  --fs-h1:   clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
-  --fs-h2:   clamp(1.40rem, 1.05rem + 1.8vw, 2.25rem);
-  --fs-h3:   clamp(1.20rem, 1.00rem + 1.2vw, 1.6rem);
-  --fs-body: clamp(0.94rem, 0.9rem + 0.3vw, 1.05rem);
-  --app-height: 100vh;                       
-}
-@supports (height: 100dvh) { :root { --app-height: 100dvh; } }
-:where(body) {
-  margin: 0;
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  overflow-wrap: break-word;                 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  padding-left:  env(safe-area-inset-left);   
-  padding-right: env(safe-area-inset-right);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-:where(img, video, canvas, svg, iframe) { max-width: 100%; }
-:where(img, video) { height: auto; display: block; }
-:where(iframe) { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-:where(table) { width: 100%; border-collapse: collapse; }
-:where(pre, code) { max-width: 100%; overflow-x: auto; }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-:where(a, button, input, select, textarea, label, [role="button"]) {
-  touch-action: manipulation;
-}
-:where(.btn, button, .action-icon, .tool-btn) {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-:where(input, select, textarea) { font-size: max(16px, 1em); }
-.auto-grid {
-  display: grid;
-  gap: var(--gutter);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-.auto-flex { display: flex; flex-wrap: wrap; gap: var(--gutter); }
-.auto-flex > * { flex: 1 1 260px; }
-.textbook-updates {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 14px;
-  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
-}
-.textbook-updates a {
-  color: #2f8a5b;
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
-.textbook-updates a:hover {
-  background: rgba(47, 138, 91, 0.1);
-}
-.prompt-input {
-  min-height: clamp(180px, 40vh, 303px);
-}
-.back-btn {
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  padding: max(10px, 10px) max(14px, 14px);
-}
-@media (max-width: 1200px) {
-  :root { --wrap: 960px; }
-}
-@media (max-width: 992px)  {
-  :root { --wrap: 760px; }
-  .action-icons { left: 0; }
-}
-@media (max-width: 768px) {
-  :root { --wrap: 100%; --gutter: 18px; }
-  .row { flex-direction: column; }
-  .col { width: 100%; }
-  .hide-sm { display: none !important; }
-  .show-sm { display: block !important; }
-  .action-bar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 0 80px;
-  }
-  .action-icons {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .textbook-updates {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .prompt-box {
-    position: relative;
-    bottom: auto;
-    margin: 2em auto 20px;
-    border-radius: 16px;
-  }
-  .prompt-input {
-    padding: 14px 68px 14px 16px;
-    text-indent: 2ch;
-  }
-  .submit-btn {
-    width: 44px;
-    height: 44px;
-    right: 12px;
-    bottom: 12px;
-  }
-}
-@media (max-width: 768px) and (orientation: portrait) {
-  .top-nav {
-    display: flex;
-    order: 1;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: space-between;
-    flex-flow: row nowrap;
-    gap: 3ch;
-    transform: translateY(-1em);
-  }
-  .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
-    letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
-  }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-1ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -2ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
-  .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
-  .banner-row { transform: translateY(0); }
-  .slogan { position: relative; top: -2.2em; text-align: center; }
-  .portrait-break { display: block; }
-  .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
-}
-*, *::before, *::after { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%;   
-  text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent; 
-}
-:root {
-  --wrap:   1200px;                          
-  --gutter: clamp(16px, 4vw, 32px);          
-  --radius: 8px;
-  --fs-h1:   clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
-  --fs-h2:   clamp(1.40rem, 1.05rem + 1.8vw, 2.25rem);
-  --fs-h3:   clamp(1.20rem, 1.00rem + 1.2vw, 1.6rem);
-  --fs-body: clamp(0.94rem, 0.9rem + 0.3vw, 1.05rem);
-  --app-height: 100vh;                       
-}
-@supports (height: 100dvh) { :root { --app-height: 100dvh; } }
-:where(body) {
-  margin: 0;
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  overflow-wrap: break-word;                 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  padding-left:  env(safe-area-inset-left);   
-  padding-right: env(safe-area-inset-right);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-:where(img, video, canvas, svg, iframe) { max-width: 100%; }
-:where(img, video) { height: auto; display: block; }
-:where(iframe) { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-:where(table) { width: 100%; border-collapse: collapse; }
-:where(pre, code) { max-width: 100%; overflow-x: auto; }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-:where(a, button, input, select, textarea, label, [role="button"]) {
-  touch-action: manipulation;
-}
-:where(.btn, button, .action-icon, .tool-btn) {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-:where(input, select, textarea) { font-size: max(16px, 1em); }
-.auto-grid {
-  display: grid;
-  gap: var(--gutter);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-.auto-flex { display: flex; flex-wrap: wrap; gap: var(--gutter); }
-.auto-flex > * { flex: 1 1 260px; }
-.textbook-updates {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 14px;
-  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
-}
-.textbook-updates a {
-  color: #2f8a5b;
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
-.textbook-updates a:hover {
-  background: rgba(47, 138, 91, 0.1);
-}
-.prompt-input {
-  min-height: clamp(180px, 40vh, 303px);
-}
-.back-btn {
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  padding: max(10px, 10px) max(14px, 14px);
-}
-@media (max-width: 1200px) {
-  :root { --wrap: 960px; }
-}
-@media (max-width: 992px)  {
-  :root { --wrap: 760px; }
-  .action-icons { left: 0; }
-}
-@media (max-width: 768px) {
-  :root { --wrap: 100%; --gutter: 18px; }
-  .row { flex-direction: column; }
-  .col { width: 100%; }
-  .hide-sm { display: none !important; }
-  .show-sm { display: block !important; }
-  .action-bar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 0 80px;
-  }
-  .action-icons {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .textbook-updates {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .prompt-box {
-    position: relative;
-    bottom: auto;
-    margin: 2em auto 20px;
-    border-radius: 16px;
-  }
-  .prompt-input {
-    padding: 14px 68px 14px 16px;
-    text-indent: 2ch;
-  }
-  .submit-btn {
-    width: 44px;
-    height: 44px;
-    right: 12px;
-    bottom: 12px;
-  }
-}
-@media (max-width: 768px) and (orientation: portrait) {
-  .top-nav {
-    display: flex;
-    order: 1;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: space-between;
-    flex-flow: row nowrap;
-    gap: 3ch;
-    transform: translateY(-1em);
-  }
-  .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
-    letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
-  }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-1ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -2ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
-  .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
-  .banner-row { transform: translateY(0); }
-  .slogan { position: relative; top: -2.2em; text-align: center; }
-  .portrait-break { display: block; }
-  .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
-}
-*, *::before, *::after { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%;   
-  text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent; 
-}
-:root {
-  --wrap:   1200px;                          
-  --gutter: clamp(16px, 4vw, 32px);          
-  --radius: 8px;
-  --fs-h1:   clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
-  --fs-h2:   clamp(1.40rem, 1.05rem + 1.8vw, 2.25rem);
-  --fs-h3:   clamp(1.20rem, 1.00rem + 1.2vw, 1.6rem);
-  --fs-body: clamp(0.94rem, 0.9rem + 0.3vw, 1.05rem);
-  --app-height: 100vh;                       
-}
-@supports (height: 100dvh) { :root { --app-height: 100dvh; } }
-:where(body) {
-  margin: 0;
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  overflow-wrap: break-word;                 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  padding-left:  env(safe-area-inset-left);   
-  padding-right: env(safe-area-inset-right);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-:where(img, video, canvas, svg, iframe) { max-width: 100%; }
-:where(img, video) { height: auto; display: block; }
-:where(iframe) { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-:where(table) { width: 100%; border-collapse: collapse; }
-:where(pre, code) { max-width: 100%; overflow-x: auto; }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-:where(a, button, input, select, textarea, label, [role="button"]) {
-  touch-action: manipulation;
-}
-:where(.btn, button, .action-icon, .tool-btn) {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-:where(input, select, textarea) { font-size: max(16px, 1em); }
-.auto-grid {
-  display: grid;
-  gap: var(--gutter);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-.auto-flex { display: flex; flex-wrap: wrap; gap: var(--gutter); }
-.auto-flex > * { flex: 1 1 260px; }
-.textbook-updates {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 14px;
-  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
-}
-.textbook-updates a {
-  color: #2f8a5b;
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
-.textbook-updates a:hover {
-  background: rgba(47, 138, 91, 0.1);
-}
-.prompt-input {
-  min-height: clamp(180px, 40vh, 303px);
-}
-.back-btn {
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  padding: max(10px, 10px) max(14px, 14px);
-}
-@media (max-width: 1200px) {
-  :root { --wrap: 960px; }
-}
-@media (max-width: 992px)  {
-  :root { --wrap: 760px; }
-  .action-icons { left: 0; }
-}
-@media (max-width: 768px) {
-  :root { --wrap: 100%; --gutter: 18px; }
-  .row { flex-direction: column; }
-  .col { width: 100%; }
-  .hide-sm { display: none !important; }
-  .show-sm { display: block !important; }
-  .action-bar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 0 80px;
-  }
-  .action-icons {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .textbook-updates {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .prompt-box {
-    position: relative;
-    bottom: auto;
-    margin: 2em auto 20px;
-    border-radius: 16px;
-  }
-  .prompt-input {
-    padding: 14px 68px 14px 16px;
-    text-indent: 2ch;
-  }
-  .submit-btn {
-    width: 44px;
-    height: 44px;
-    right: 12px;
-    bottom: 12px;
-  }
-}
-@media (max-width: 768px) and (orientation: portrait) {
-  .top-nav {
-    display: flex;
-    order: 1;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: space-between;
-    flex-flow: row nowrap;
-    gap: 3ch;
-    transform: translateY(-1em);
-  }
-  .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
-    letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
-  }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-1ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -2ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
-  .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
-  .banner-row { transform: translateY(0); }
-  .slogan { position: relative; top: -2.2em; text-align: center; }
-  .portrait-break { display: block; }
-  .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
-}
-*, *::before, *::after { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%;   
-  text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent; 
-}
-:root {
-  --wrap:   1200px;                          
-  --gutter: clamp(16px, 4vw, 32px);          
-  --radius: 8px;
-  --fs-h1:   clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
-  --fs-h2:   clamp(1.40rem, 1.05rem + 1.8vw, 2.25rem);
-  --fs-h3:   clamp(1.20rem, 1.00rem + 1.2vw, 1.6rem);
-  --fs-body: clamp(0.94rem, 0.9rem + 0.3vw, 1.05rem);
-  --app-height: 100vh;                       
-}
-@supports (height: 100dvh) { :root { --app-height: 100dvh; } }
-:where(body) {
-  margin: 0;
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  overflow-wrap: break-word;                 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  padding-left:  env(safe-area-inset-left);   
-  padding-right: env(safe-area-inset-right);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-:where(img, video, canvas, svg, iframe) { max-width: 100%; }
-:where(img, video) { height: auto; display: block; }
-:where(iframe) { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-:where(table) { width: 100%; border-collapse: collapse; }
-:where(pre, code) { max-width: 100%; overflow-x: auto; }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-:where(a, button, input, select, textarea, label, [role="button"]) {
-  touch-action: manipulation;
-}
-:where(.btn, button, .action-icon, .tool-btn) {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-:where(input, select, textarea) { font-size: max(16px, 1em); }
-.auto-grid {
-  display: grid;
-  gap: var(--gutter);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-.auto-flex { display: flex; flex-wrap: wrap; gap: var(--gutter); }
-.auto-flex > * { flex: 1 1 260px; }
-.textbook-updates {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 14px;
-  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
-}
-.textbook-updates a {
-  color: #2f8a5b;
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
-.textbook-updates a:hover {
-  background: rgba(47, 138, 91, 0.1);
-}
-.prompt-input {
-  min-height: clamp(180px, 40vh, 303px);
-}
-.back-btn {
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  padding: max(10px, 10px) max(14px, 14px);
-}
-@media (max-width: 1200px) {
-  :root { --wrap: 960px; }
-}
-@media (max-width: 992px)  {
-  :root { --wrap: 760px; }
-  .action-icons { left: 0; }
-}
-@media (max-width: 768px) {
-  :root { --wrap: 100%; --gutter: 18px; }
-  .row { flex-direction: column; }
-  .col { width: 100%; }
-  .hide-sm { display: none !important; }
-  .show-sm { display: block !important; }
-  .action-bar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 0 80px;
-  }
-  .action-icons {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .textbook-updates {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .prompt-box {
-    position: relative;
-    bottom: auto;
-    margin: 2em auto 20px;
-    border-radius: 16px;
-  }
-  .prompt-input {
-    padding: 14px 68px 14px 16px;
-    text-indent: 2ch;
-  }
-  .submit-btn {
-    width: 44px;
-    height: 44px;
-    right: 12px;
-    bottom: 12px;
-  }
-}
-@media (max-width: 768px) and (orientation: portrait) {
-  .top-nav {
-    display: flex;
-    order: 1;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: space-between;
-    flex-flow: row nowrap;
-    gap: 3ch;
-    transform: translateY(-1em);
-  }
-  .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
-    letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
-  }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-1ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -2ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
-  .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
-  .banner-row { transform: translateY(0); }
-  .slogan { position: relative; top: -2.2em; text-align: center; }
-  .portrait-break { display: block; }
-  .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
-}
+.textbook-updates a:hover { background: rgba(47,138,91,.1); }
+@media (max-width:768px) {
+  .action-bar { flex-direction: column; }
+  .action-icons { width: 100%; justify-content: center; left: 0; }
+  .textbook-updates { width: 100%; text-align: center; }
+}
+@media (max-width:768px) and (orientation:portrait) {
+  .logo-wrap { margin-left:0; }
+  .top-nav { position:static!important; width:100%; margin-left:0; justify-content:flex-start; transform:none; gap:2ch; flex-flow:row nowrap; }
+  .top-nav a { display:block!important; position:static!important; left:auto!important; right:auto!important; flex:0 0 auto; min-width:0; margin:0; text-align:left; white-space:nowrap; font-size:16px!important; transform:none!important; }
+}
+.top-nav a { font-size:16px !important; }
 </style>
 </head>
 <body class="font-sans">
-  <header class="header-shell" data-at-lock data-at-skip>
-    <div class="header-inner">
-      <div class="nav-row">
-        <a class="logo-wrap" href="./index.html" aria-label="Back to home">
-          <img src="./ok012_a.png" alt="Logo" />
-        </a>
-        <nav class="top-nav" aria-label="Primary navigation">
-          <a href="blog.html">Blog</a>
-          <a href="prompt.html">Prompt</a>
-          <a class="nav-textbook" href="pages/05.html">Textbook Updates</a>
-          <a href="life.html">Life</a>
-          <a href="gv1.html">Cmty</a>
-          <a href="pages/Join-Login.html" data-at-text="Join&amp;Login" aria-label="Join&amp;Login"></a>
-        </nav>
-      </div>
-      <div class="banner-row">
-        <div class="slogan">Boost Quality of Life and<br class="portrait-break"> Practice AI Skills!
-      </div>
-      </div>
-    </div>
-  </header>
-  <main class="page-shell content-wrap">
-    <section class="prompt-box" aria-label="Prompt input area">
-      <div class="prompt-input-wrap">
-        <textarea id="promptInput" class="prompt-input" aria-label="Prompt input"
-          placeholder="Enter your prompt, then click submit to generate content."></textarea>
-        <div class="composer-bar">
-          
-        <button id="submitBtn" class="submit-btn" type="button" aria-label="Submit prompt" data-destinations="https://app.karpo.ai,https://elsaspeak.com,https://flash.co,https://kindroid.ai,https://pi.ai,https://replika.com,https://sleepcycle.com,https://thefabulous.co,https://wanderboat.ai,https://youper.ai">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-              <path d="M3 11.5L20 3L15.5 20L11.5 13.5L3 11.5Z" fill="currentColor"/>
-            </svg>
-          </button>
-
-        </div>
-      </div>
-    </section>
-    <div class="action-bar" aria-label="Generated results actions">
-      <div class="action-icons">
-        <button class="action-icon" type="button" aria-label="Copy">⧉</button>
-        <button class="action-icon" type="button" aria-label="Save">★</button>
-        <button class="action-icon" type="button" aria-label="Redo">↺</button>
-        <button class="action-icon" type="button" aria-label="Like">👍</button>
-        <button class="action-icon" type="button" aria-label="Dislike">👎</button>
-        <button class="action-icon" type="button" aria-label="Share">⇪</button>
-      </div>
-      <p class="note">This demo has no AI generation service connected.</p>
-      <nav class="textbook-updates" aria-label="Textbook updates">
-        <strong class="updates-label">Textbook Updates</strong>
-        <strong class="updates-prompt">AI-Life :</strong>
-        
-        <a href="pages/09..html" style="color: #2d6a4f; text-decoration: underline; font-family: 'Times New Roman', serif; font-size: 18px;">9. pages/09.md</a>
-          <a href="pages/10.html" style="color: #2d6a4f; text-decoration: underline; font-family: 'Times New Roman', serif; font-size: 18px;">10. pages/10.md</a>
-          <a href="pages/11.html" style="color: #2d6a4f; text-decoration: underline; font-family: 'Times New Roman', serif; font-size: 18px;">11. pages/11.md</a>
-          <a href="pages/index.html" style="color: #2d6a4f; text-decoration: underline; font-family: 'Times New Roman', serif; font-size: 18px;">12. More…</a>
-
+<header class="header-shell" data-at-lock data-at-skip>
+  <div class="header-inner">
+    <div class="nav-row">
+      <a class="logo-wrap" href="./index.html" aria-label="Back to home">
+        <img src="./ok012_a.png" alt="Sunlit Tree logo">
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="blog.html">Blog</a>
+        <a href="prompt.html">Prompt</a>
+        <a href="life.html">Life</a>
+        <a href="gv1.html">Cmty</a>
+        <a href="pages/Join-Login.html" data-at-text="Join&amp;Login" aria-label="Join and Login"></a>
       </nav>
     </div>
-  </main>
-  <a class="back-btn" href="./index.html">Back to home</a>
-  <script>
-    (() => {
-      const header = document.querySelector('header[data-at-lock]');
-      if (!header || !('MutationObserver' in window)) return;
+    <div class="banner-row">
+      <div class="slogan">Boost Quality of Life <br class="portrait-break">and Practice AI Skills!</div> 
+    </div>
+  </div>
+</header>
+<main class="page-shell content-wrap">
+  <section class="prompt-box" aria-label="Blog prompt input area">
+    <div class="prompt-input-wrap">
+      <textarea id="promptInput" class="prompt-input" aria-label="Prompt input" placeholder="Enter your prompt, then click submit to generate content."></textarea>
+      <div class="composer-bar">
+        <button id="submitBtn" class="submit-btn" type="button" aria-label="Open a random AI website" data-destinations="https://app.karpo.ai,https://elsaspeak.com,https://flash.co,https://kindroid.ai,https://pi.ai,https://replika.com,https://sleepcycle.com,https://thefabulous.co,https://wanderboat.ai,https://youper.ai">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M3 11.5L20 3L15.5 20L11.5 13.5L3 11.5Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  <div class="action-bar" aria-label="Generated results actions">
+    <div class="action-icons">
+      <button class="action-icon" type="button" aria-label="Copy">⧉</button>
+      <button class="action-icon" type="button" aria-label="Save">★</button>
+      <button class="action-icon" type="button" aria-label="Redo">↺</button>
+      <button class="action-icon" type="button" aria-label="Like">👍</button>
+      <button class="action-icon" type="button" aria-label="Dislike">👎</button>
+      <button class="action-icon" type="button" aria-label="Share">⇪</button>
+    </div>
+    <p class="note">This demo has no AI generation service connected.</p>
+    <nav class="textbook-updates" aria-label="Textbook updates">
+      <strong class="updates-label">Textbook Updates</strong>
+      <strong class="updates-Life">AI-Blog:</strong>
+       <a href="pages/01.html">1. pages/09.md</a>
+      <a href="pages/02.html">2. pages/10.md</a>
+      <a href="pages/03.html">3. pages/11.md</a>
+      <a href="pages/index.html">12. More…</a>
+    </nav>
+  </div>
+</main>
+<a class="back-btn" href="./index.html">Back to home</a>
+<script>
+(() => {
+  const header = document.querySelector('header[data-at-lock]');
+  if (!header || !('MutationObserver' in window)) return;
+  const lockedMarkup = header.innerHTML;
+  const observer = new MutationObserver(() => {
+    if (header.innerHTML !== lockedMarkup) header.innerHTML = lockedMarkup;
+  });
+  observer.observe(header, { attributes:true, childList:true, characterData:true, subtree:true });
+})();
 
-      const lockedMarkup = header.innerHTML;
-      const observer = new MutationObserver(() => {
-        if (header.innerHTML !== lockedMarkup) header.innerHTML = lockedMarkup;
-      });
-
-      observer.observe(header, {
-        attributes: true,
-        childList: true,
-        characterData: true,
-        subtree: true
-      });
-    })();
-  </script>
-  <script src="assets/generator.js" defer></script>
+(() => {
+  const submit = document.getElementById('submitBtn');
+  const input = document.getElementById('promptInput');
+  if (!submit || !input) return;
+  submit.addEventListener('click', () => {
+    const destinations = (submit.dataset.destinations || '').split(',').filter(Boolean);
+    if (!destinations.length) return;
+    const destination = destinations[Math.floor(Math.random() * destinations.length)];
+    window.open(destination, '_blank', 'noopener,noreferrer');
+  });
+})();
+</script>
 </body>
-
 </html>

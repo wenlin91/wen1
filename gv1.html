@@ -169,6 +169,32 @@ nav.top-nav a{text-decoration:none}
 @media(max-width:768px) and (orientation:portrait){
   nav.top-nav .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
 }
+@media(max-width:768px) and (orientation:portrait){
+  .top-row .logo{margin-left:0;left:auto}
+  nav.top-nav{
+    width:calc(100% - 4ch) !important;
+    margin-left:2ch !important;
+    margin-right:0 !important;
+    justify-content:flex-start !important;
+    gap:2ch !important;
+    flex-flow:row nowrap;
+    transform:translate(2ch,-1em) !important;
+  }
+  nav.top-nav .nav-item{
+    flex:0 0 auto !important;
+    transform:none !important;
+  }
+}
+@media(max-width:768px) and (orientation:portrait){
+  nav.top-nav{gap:2ch !important;}
+  nav.top-nav .nav-item[href="blog.html"]{
+    position:static !important;
+    transform:translateX(-3ch) !important;
+  }
+  nav.top-nav .nav-item:not([href="blog.html"]){
+    transform:translateX(-3ch) !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -180,7 +206,6 @@ nav.top-nav a{text-decoration:none}
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="blog.html" class="nav-item">Blog</a>
       <a href="prompt.html" class="nav-item">Prompt</a>
-      <a href="pages/05.html" class="nav-item nav-textbook">Textbook Updates</a>
       <a href="life.html" class="nav-item">Life</a>
       <a href="gv1.html" class="nav-item" aria-current="page">Cmty</a>
       <a href="pages/Join-Login.html" class="nav-item" data-at-text="Join &amp; Login" aria-label="Join &amp; Login"></a>
@@ -251,7 +276,6 @@ nav.top-nav a{text-decoration:none}
   galleryRoot.innerHTML = categories.map(({ id, title, directory, files }) => `
     <section class="gallery-section" id="gallery-${id}" aria-labelledby="gallery-title-${id}" hidden>
       <h2 class="gallery-title" id="gallery-title-${id}">${title}</h2>
-      <div class="image-grid">
         ${files.map(file => {
           const imageUrl = `aituji/${directory}/${file}`;
           const domain = file.replace(/\.jpeg$/i, '');

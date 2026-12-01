@@ -161,12 +161,31 @@ nav.top-nav{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;ga
   .nav-item[href="gv1.html"]{--menu-shift:-3ch}
   .nav-item[href="life.html"]{--menu-shift:1ch}
   .sidebar{left:4ch}
-  .banner{transform:translateY(0)}
+  .banner{transform:translateY(1em) !important;}
   .slogan{transform:none;position:relative;top:-3.2em;left:2ch}
 }
 .nav-textbook{display:none}
 @media(max-width:768px) and (orientation:portrait){
     nav.top-nav .nav-textbook{display:block!important;flex:0 0 100%;margin-left:2ch;text-align:left;white-space:nowrap}
+}
+@media(max-width:768px) and (orientation:portrait){
+  .top-row .logo{margin-left:0;left:auto}
+  nav.top-nav{position:static;width:100%;margin-left:0;justify-content:flex-start;transform:none;gap:2ch;flex-flow:row nowrap}
+  nav.top-nav a{display:block!important;position:static!important;left:auto!important;right:auto!important;flex:0 0 auto;min-width:0;margin:0;text-align:left;white-space:nowrap;font-size:clamp(10px,3.2vw,16px);transform:none!important}
+  nav.top-nav .nav-textbook{display:none!important}
+}
+@media(max-width:768px) and (orientation:portrait){
+  nav.top-nav{
+    width:calc(100% - 2ch) !important;
+    margin-left:0 !important;
+    margin-right:auto !important;
+    justify-content:flex-start !important;
+    gap:2ch !important;
+    transform:translate(1ch,-1em) !important;
+  }
+  nav.top-nav a{
+    flex:0 0 auto !important;
+  }
 }
 </style>
 </head>
@@ -179,7 +198,6 @@ nav.top-nav{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;ga
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="blog.html" class="nav-item">Blog</a>
       <a href="prompt.html" class="nav-item">Prompt</a>
-      <a href="pages/05.html" class="nav-item nav-textbook">Textbook Updates</a>
       <a href="life.html" class="nav-item">Life</a>
       <a href="gv1.html" class="nav-item">Cmty</a>
       <a href="pages/Join-Login.html" class="nav-item" data-at-text="Join&amp;Login" aria-label="Join &amp; Login"></a>
@@ -235,7 +253,6 @@ if (protectedHeader && 'MutationObserver' in window) {
     attributes: true,
     childList: true,
     characterData: true,
-    subtree: true
   });
 }
 const CATEGORIES = [

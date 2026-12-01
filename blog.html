@@ -107,7 +107,7 @@ border: 1px solid rgba(62, 114, 80, 0.15); color: #1e3d30;
 }
 .note { text-align: center; font-size: 0.88rem; color: #3f514a; margin: 0; }
 .back-btn {
-position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+position: fixed; left: 20px; bottom: 20px; z-index: 1000;
 padding: 11px 16px; border-radius: 999px;
 background: #0b8457; color: #fff; font-weight: 700;
 text-decoration: none; box-shadow: 0 6px 18px #18332a30;
@@ -145,24 +145,20 @@ gap: 6px calc(clamp(12px, 4vw, 24px) + 1ch); transform: translate(3ch, -2em);
     order: 1;
     flex: 0 0 100%;
     width: 100%;
-    justify-content: space-between;
     flex-flow: row nowrap;
+    justify-content: center;
     gap: 3ch;
     transform: translateY(-1em);
   }
   .top-nav a {
-    flex: 1 1 20%; min-width: 0; text-align: center;
-    font: 400 16px 'Segoe UI', Arial, sans-serif;
+    flex: 0 0 auto; min-width: 0; text-align: center;
+    font: 400 clamp(10px, 3.2vw, 16px) 'Segoe UI', Arial, sans-serif;
     letter-spacing: normal;
-    transform: translateX(var(--menu-shift, 0ch));
+    transform: none;
   }
-  .top-nav a[href="blog.html"] { position: fixed; }
-  .top-nav a[href="pages/Join-Login.html"] { --menu-shift:-4ch; }
-  .top-nav a[href="prompt.html"] { --menu-shift: 5ch; }
-  .top-nav a[href="gv1.html"] { --menu-shift: -3ch; }
-  .top-nav a[href="life.html"] { --menu-shift: 1ch; }
-  .top-nav a:last-child { transform: translateX(var(--menu-shift, 0ch)); }
+  .top-nav a[href="blog.html"] { position: static; }
   .logo-wrap { order: 2; flex: 0 0 100%; justify-content: flex-start; margin-left: 1ch; }
+  .prompt-box { margin-top: -3em; }
   .banner-row { transform: translateY(0); }
   .slogan { position: relative; top: -2.2em; text-align: center; transform: none; }
   .portrait-break { display: block; }
@@ -241,10 +237,11 @@ html {
   .textbook-updates { width: 100%; text-align: center; }
 }
 @media (max-width:768px) and (orientation:portrait) {
-  .top-nav { justify-content: space-between; flex-flow: row nowrap; gap: 2ch; }
-  .top-nav a { flex: 1 1 20%; min-width: 0; }
-  .top-nav a[href="blog.html"] { position: fixed; }
+  .logo-wrap { margin-left:0; }
+  .top-nav { position:static!important; width:100%; margin-left:0; justify-content:flex-start; transform:none; gap:2ch; flex-flow:row nowrap; }
+  .top-nav a { display:block!important; position:static!important; left:auto!important; right:auto!important; flex:0 0 auto; min-width:0; margin:0; text-align:left; white-space:nowrap; font-size:16px!important; transform:none!important; }
 }
+.top-nav a { font-size:16px !important; }
 </style>
 </head>
 <body class="font-sans">
