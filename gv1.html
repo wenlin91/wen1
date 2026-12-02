@@ -96,7 +96,7 @@ nav.top-nav a{text-decoration:none}
 .footer-nav a,.site-footer a{color:inherit}
 .site-footer{text-align:center;padding:2.5rem 0;margin-top:2rem;color:var(--muted)}
 @media(max-width:1024px){
-  body{display:flex;flex-direction:column;overflow:hidden}
+  body{display:flex;flex-direction:column;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
   header.site-header{margin-inline:0;padding:0 1rem}
   .top-row{height:auto;min-height:1.2rem;gap:.75rem;flex-wrap:wrap;transform:translateY(2em)}
   .logo img{height:clamp(48px,8vw,72px)}
@@ -108,13 +108,13 @@ nav.top-nav a{text-decoration:none}
   .nav-item{white-space:nowrap}
   .banner{height:auto;min-height:3rem;padding:.5rem 0}
   .slogan{max-width:100%;font-size:clamp(1rem,3vw,1.75rem);text-align:center;transform:translateY(1em)}
-  .main{display:flex;flex:1;flex-direction:column;min-height:0;margin-top:1rem}
+  .main{display:flex;flex:0 0 auto;flex-direction:column;margin-top:1rem}
   .sidebar{position:relative;top:auto;left:auto;bottom:auto;width:100%;min-width:0;padding:calc(.5rem + 2em) 1rem .5rem}
   .sidebar-item{display:inline-block;width:auto;margin:.15rem .25rem;padding:.5rem .65rem}
   .sidebar-textbook{display:inline-block;margin:.5rem .75rem}
-  .content-wrap{display:flex;flex:1;flex-direction:column;min-height:0;margin-left:0;width:100%}
+  .content-wrap{display:flex;flex:0 0 auto;flex-direction:column;margin-left:0;width:100%}
   .categories-row{position:static;flex:none;height:auto;min-height:2.4rem;padding:.5rem 0}
-  .scroll-container{position:relative;top:auto;left:auto;right:auto;bottom:auto;flex:1;min-height:0;overflow-y:auto;padding:1rem}
+  .scroll-container{position:relative;top:auto;left:auto;right:auto;bottom:auto;flex:0 0 auto;overflow:visible;padding:1rem}
   .image-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -154,12 +154,9 @@ nav.top-nav a{text-decoration:none}
   .nav-item[href="gv1.html"]{--menu-shift:-3ch}
   .nav-item[href="life.html"]{--menu-shift:1ch}
   nav.top-nav .nav-item:last-child{transform:translateX(var(--menu-shift,0ch))}
-  .sidebar{position:relative;left:3ch}
-  .sidebar .sidebar-item{transform:translateX(5ch)}
-  .sidebar .sidebar-item{translate:0 -1em}
-  .sidebar .sidebar-item:nth-child(7),
-  .sidebar .sidebar-item:nth-child(8){transform:translateX(-4ch)}
-  .sidebar-textbook{position:relative;left:-3ch;top:0;translate:0 -1em;margin:.5rem .75rem 0}
+  .sidebar{position:relative;left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;padding-left:1rem;padding-right:1rem}
+  .sidebar .sidebar-item{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:.5rem .65rem;transform:none;translate:none}
+  .sidebar-textbook{position:static;left:auto;top:auto;translate:none;margin:.5rem .75rem 0}
   .sidebar-textbook a{text-decoration:none}
   .banner{transform:translateY(0)}
   .slogan{transform:none;position:relative;top:-2.2em;left:3ch;font-size:20px}
@@ -302,10 +299,11 @@ nav.top-nav a{text-decoration:none}
     link.setAttribute('aria-expanded', String(expanded));
     link.classList.toggle('active', expanded);
     if (expanded && window.matchMedia('(max-width: 1024px)').matches) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (expanded) {
+      const top = window.scrollY + target.getBoundingClientRect().top - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    } else if (expanded && scrollContainer) {
       const top = target.getBoundingClientRect().top - scrollContainer.getBoundingClientRect().top + scrollContainer.scrollTop;
-      scrollContainer.scrollTo({ top, behavior: 'smooth' });
+      scrollContainer.scrollTo({ top: Math.max(0, top - 16), behavior: 'smooth' });
     }
   });
 })();
