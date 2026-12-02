@@ -110,7 +110,7 @@ border: 1px solid rgba(62, 114, 80, 0.15); color: #1e3d30;
 .note { text-align: center; font-size: 0.88rem; color: #3f514a; margin: 0; }
 .back-btn {
 position: fixed; left: 20px; bottom: 20px; z-index: 1000;
-padding: 11px 16px; border-radius: 999px;
+padding: 9.46px 16px; border-radius: 999px;
 background: #0b8457; color: #fff; font-weight: 700;
 text-decoration: none; box-shadow: 0 6px 18px #18332a30;
 }
@@ -240,7 +240,7 @@ html {
 }
 @media (max-width:768px) and (orientation:portrait) {
   .logo-wrap { margin-left:0; }
-  .top-nav { position:static!important; width:100%; margin-left:0; justify-content:flex-start; transform:none; gap:2ch; flex-flow:row nowrap; }
+  .top-nav { position:static!important; width:100%; margin-left:0; justify-content:flex-start; transform:translate(2ch,-1em); gap:2ch; flex-flow:row nowrap; }
   .top-nav a { display:block!important; position:static!important; left:auto!important; right:auto!important; flex:0 0 auto; min-width:0; margin:0; text-align:left; white-space:nowrap; font-size:16px!important; transform:none!important; }
 }
 .top-nav a { font-size:16px !important; }
@@ -289,7 +289,7 @@ html {
     <p class="note">This demo has no AI generation service connected.</p>
     <nav class="textbook-updates" aria-label="Textbook updates">
       <strong class="updates-label">Textbook Updates</strong>
-      <strong class="updates-Life">AI-Blog:</strong>
+      <strong class="updates-Life">AI-Prompt:</strong>
        <a href="pages/01.html">1. pages/05.md</a>
       <a href="pages/02.html">2. pages/06.md</a>
       <a href="pages/03.html">3. pages/07.md</a>

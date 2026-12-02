@@ -302,7 +302,7 @@ $('sidebar').innerHTML = CATEGORIES.filter(c => c.nav)
 .map(c => `<button class="sidebar-item" data-target="${c.id}-title">${c.label} AI</button>`)
 .join('');
 CATEGORIES.forEach(({ id, title }, index) => {
-const sectionContainer = index <= CATEGORIES.findIndex(category => category.id === 'image')
+const sectionContainer = id === 'audio' || index <= CATEGORIES.findIndex(category => category.id === 'image')
 ? mainSections
 : collapsedSections;
 sectionContainer.insertAdjacentHTML('beforeend',
